@@ -15,7 +15,9 @@ set(${PROJECT_NAME}_SCRIPTS test_floats.py test_variants.py)
 set(test_floats ${CMAKE_BINARY_DIR}/bin/test_floats)
 
 foreach(script_name ${${PROJECT_NAME}_SCRIPTS})
-  configure_file(
-    ${script_name} ${CMAKE_CURRENT_BINARY_DIR}/${script_name} @ONLY
-  )
+    configure_file(
+        ${script_name}
+        ${CMAKE_CURRENT_BINARY_DIR}/${script_name}
+        @ONLY
+    )
 endforeach()

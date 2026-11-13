@@ -166,7 +166,7 @@ class AuxDataContainer(Node):
 
     def __init__(
         self,
-        aux_data: DictLike[str, AuxData] = {},
+        aux_data: DictLike[str, AuxData] = (),
         uuid: Optional[UUID] = None,
     ):
         """

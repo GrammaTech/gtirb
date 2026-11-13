@@ -97,7 +97,7 @@ class SymbolicExpression:
 
     def __init__(
         self,
-        attributes: AttributesCtorType = set(),
+        attributes: AttributesCtorType = (),
     ):
         self.attributes = set(attributes)
 
@@ -135,7 +135,7 @@ class SymAddrAddr(SymbolicExpression):
         offset: int,
         symbol1: Symbol,
         symbol2: Symbol,
-        attributes: AttributesCtorType = set(),
+        attributes: AttributesCtorType = (),
     ):
         """
         :param scale: Constant scale factor.
@@ -243,7 +243,7 @@ class SymAddrConst(SymbolicExpression):
         self,
         offset: int,
         symbol: Symbol,
-        attributes: AttributesCtorType = set(),
+        attributes: AttributesCtorType = (),
     ):
         """
         :param offset: Constant offset.

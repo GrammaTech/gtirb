@@ -86,7 +86,7 @@ class Section(Node):
         *,
         name: str = "",
         byte_intervals: typing.Iterable[ByteInterval] = (),
-        flags: typing.Iterable["Section.Flag"] = set(),
+        flags: typing.Iterable["Section.Flag"] = (),
         uuid: typing.Optional[UUID] = None,
         module: typing.Optional["Module"] = None,
     ):

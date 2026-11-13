@@ -1,48 +1,61 @@
 repos:
-  - repo: https://github.com/psf/black
-    rev: 22.3.0
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
     hooks:
-      - id: black
-        args: ["--line-length", "79"]
-      - id: black
-        name: black (.pyi)
-        args: ["--line-length", "79"]
-        types: [pyi]
-  - repo: local
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+        exclude: '^.*\.lisp'
+      - id: check-illegal-windows-names
+      - id: check-json
+      - id: check-merge-conflict
+        args: ["--assume-in-merge"]
+      - id: check-shebang-scripts-are-executable
+      - id: check-toml
+      - id: check-yaml
+        args: ["--allow-multiple-documents"]
+      - id: debug-statements
+      - id: destroyed-symlinks
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: requirements-txt-fixer
+      - id: trailing-whitespace
+        args: ["--chars"," \t"]
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v14.0.0
     hooks:
       - id: clang-format
-        name: clang-format
-        language: system
-        files: \.(c|h|cpp|hpp|proto|java)$
-        entry: clang-format -i
+
   - repo: https://github.com/eschulte/lisp-format
-    rev: master
+    rev: 088c8f7
     hooks:
       - id: lisp-format
         name: lisp-format
         args: [-style=file]
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v2.4.0
+
+  - repo: https://github.com/BlankSpruce/gersemi-pre-commit
+    rev: 0.29.2
     hooks:
-      - id: end-of-file-fixer
-      - id: trailing-whitespace
-        args: ["--chars"," \t"]
-      - id: check-merge-conflict
-      - id: check-yaml
-        args: [--allow-multiple-documents]
-      - id: debug-statements
-      - id: mixed-line-ending
-  - repo: https://github.com/iconmaster5326/cmake-format-pre-commit-hook
-    rev: v0.6.2
+      - id: gersemi
+        language_version: '3.8'
+
+  - repo: https://github.com/psf/black
+    rev: 24.8.0
     hooks:
-      - id: cmake-format
-        exclude: build
-  - repo: https://github.com/timothycrosley/isort
+      - id: black
+        args: ["--line-length", "79"]
+        types_or: [python, pyi]
+
+  - repo: https://github.com/pycqa/isort
     rev: 5.13.2
     hooks:
       - id: isort
-        files: \.py$
-  - repo: https://github.com/PyCQA/flake8
-    rev: 7.1.0
+
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.1.2
     hooks:
       - id: flake8
+        additional_dependencies: ["flake8-bugbear==24.12.12"]
+        language_version: '3.8'

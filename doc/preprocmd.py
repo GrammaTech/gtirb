@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # doxygen is annoying about certain .md things so we have to
 # preprocess before doxygenating
 import os
@@ -69,7 +70,7 @@ def makeDoxyExampleLink(exname, linktext, pathadj):
     return '<a href="{0}{1}">{2}</a>'.format(pathadj, fname, linktext)
 
 
-(infile, outfile) = sys.argv[1:3]
+infile, outfile = sys.argv[1:3]
 
 # This controls some of the substitutions
 outdir = os.path.basename(os.path.dirname(os.path.abspath(outfile)))

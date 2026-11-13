@@ -23,7 +23,7 @@ class SearchScope(enum.Enum):
             return s
         if self == SearchScope.byte_interval:
             return bi
-        assert False
+        raise AssertionError("invalid SearchScope")
 
 
 def parameterize_one(name, values):

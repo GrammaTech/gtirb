@@ -11,28 +11,30 @@ add_compile_options(-DDEBUG)
 
 # Required warning suppression (TODO: Remove!)
 if(${CMAKE_CXX_COMPILER_ID} STREQUAL MSVC)
-  # add_compile_options(-wd4251)  # Non-exportable template classes.
-  add_compile_options(-wd4389) # signed/unsigned mismatch (in gtest headers)
+    # add_compile_options(-wd4251)  # Non-exportable template classes.
+    add_compile_options(-wd4389) # signed/unsigned mismatch (in gtest headers)
 elseif(${CMAKE_CXX_COMPILER_ID} STREQUAL GNU)
-  add_compile_options(-fpermissive)
-  add_compile_options(-mtune=generic)
-  add_compile_options(-pthread)
+    add_compile_options(-fpermissive)
+    add_compile_options(-mtune=generic)
+    add_compile_options(-pthread)
 elseif(${CMAKE_CXX_COMPILER_ID} STREQUAL Clang)
-  add_compile_options(-fpermissive)
-  add_compile_options(-mtune=generic)
-  add_compile_options(-pthread)
+    add_compile_options(-fpermissive)
+    add_compile_options(-mtune=generic)
+    add_compile_options(-pthread)
 endif()
 
 # Check for access to resource.h
 include(CheckIncludeFiles)
 check_include_files(sys/resource.h HAVE_RESOURCE_H)
 configure_file(
-  ${CMAKE_CURRENT_SOURCE_DIR}/config-test.h.in
-  ${CMAKE_CURRENT_BINARY_DIR}/config-test.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/config-test.h.in
+    ${CMAKE_CURRENT_BINARY_DIR}/config-test.h
 )
 
-set(${PROJECT_NAME}_H AuxDataContainerSchema.hpp Main.test.hpp
-                      PrepDeathTest.hpp
+set(${PROJECT_NAME}_H
+    AuxDataContainerSchema.hpp
+    Main.test.hpp
+    PrepDeathTest.hpp
 )
 
 set(${PROJECT_NAME}_SRC
@@ -58,19 +60,25 @@ set(${PROJECT_NAME}_SRC
 )
 
 if(UNIX AND NOT WIN32)
-  set(SYSLIBS dl)
+    set(SYSLIBS dl)
 else()
-  set(SYSLIBS)
+    set(SYSLIBS)
 endif()
 
 add_executable(${PROJECT_NAME} ${${PROJECT_NAME}_H} ${${PROJECT_NAME}_SRC})
 set_target_properties(${PROJECT_NAME} PROPERTIES FOLDER "gtirb/test")
 target_compile_definitions(
-  ${PROJECT_NAME} PRIVATE GTIRB_WRAP_UTILS_IN_NAMESPACE
+    ${PROJECT_NAME}
+    PRIVATE GTIRB_WRAP_UTILS_IN_NAMESPACE
 )
 
 target_link_libraries(
-  ${PROJECT_NAME} ${SYSLIBS} ${Boost_LIBRARIES} gtest gtest_main gtirb
+    ${PROJECT_NAME}
+    ${SYSLIBS}
+    ${Boost_LIBRARIES}
+    gtest
+    gtest_main
+    gtirb
 )
 
 # PrepTestGTIRB
@@ -88,7 +96,8 @@ set(${PROJECT_NAME}_SRC PrepTestGTIRB.cpp)
 add_executable(${PROJECT_NAME} ${${PROJECT_NAME}_H} ${${PROJECT_NAME}_SRC})
 set_target_properties(${PROJECT_NAME} PROPERTIES FOLDER "gtirb/test")
 target_compile_definitions(
-  ${PROJECT_NAME} PRIVATE GTIRB_WRAP_UTILS_IN_NAMESPACE
+    ${PROJECT_NAME}
+    PRIVATE GTIRB_WRAP_UTILS_IN_NAMESPACE
 )
 
 target_link_libraries(${PROJECT_NAME} ${SYSLIBS} ${Boost_LIBRARIES} gtirb)
@@ -96,10 +105,11 @@ target_link_libraries(${PROJECT_NAME} ${SYSLIBS} ${Boost_LIBRARIES} gtirb)
 # Add a single test that runs both the PrepTestGTIRB and TestGTIRB executables
 # in sequence, passing the output GTIRB file from the former to the latter.
 add_test(
-  NAME testgtirbc++
-  COMMAND ${CMAKE_COMMAND} -DCMD1=$<TARGET_FILE:PrepTestGTIRB>
-          -DCMD2=$<TARGET_FILE:TestGTIRB> -P
-          ${CMAKE_CURRENT_SOURCE_DIR}/runtests.cmake
+    NAME testgtirbc++
+    COMMAND
+        ${CMAKE_COMMAND} -DCMD1=$<TARGET_FILE:PrepTestGTIRB>
+        -DCMD2=$<TARGET_FILE:TestGTIRB> -P
+        ${CMAKE_CURRENT_SOURCE_DIR}/runtests.cmake
 )
 
 # testgtirb_schemac++
@@ -117,11 +127,17 @@ set(${PROJECT_NAME}_SRC AuxDataSchemaRegistration.test.cpp)
 # Add this test to ctest
 gtirb_add_executable_gtest()
 target_compile_definitions(
-  ${PROJECT_NAME} PRIVATE GTIRB_WRAP_UTILS_IN_NAMESPACE
+    ${PROJECT_NAME}
+    PRIVATE GTIRB_WRAP_UTILS_IN_NAMESPACE
 )
 
 target_link_libraries(
-  ${PROJECT_NAME} ${SYSLIBS} ${Boost_LIBRARIES} gtest gtest_main gtirb
+    ${PROJECT_NAME}
+    ${SYSLIBS}
+    ${Boost_LIBRARIES}
+    gtest
+    gtest_main
+    gtirb
 )
 
 # testgtirb_deprecated_utils
@@ -129,21 +145,28 @@ target_link_libraries(
 # This separate test executable does NOT define GTIRB_WRAP_UTILS_IN_NAMESPACE
 set(PROJECT_NAME testgtirb_deprecated_utils)
 
-set(${PROJECT_NAME}_SRC UtilsUsingGtirbNamespace.test.cpp
-                        UtilsDeprecatedGlobals.test.cpp
+set(${PROJECT_NAME}_SRC
+    UtilsUsingGtirbNamespace.test.cpp
+    UtilsDeprecatedGlobals.test.cpp
 )
 
 gtirb_add_executable_gtest()
 
-if((CMAKE_CXX_COMPILER_ID STREQUAL "GNU") OR (${CMAKE_CXX_COMPILER_ID} STREQUAL
-                                              Clang)
+if(
+    (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    OR (${CMAKE_CXX_COMPILER_ID} STREQUAL Clang)
 )
-  # Disable deprecation warnings
-  target_compile_options(${PROJECT_NAME} PRIVATE -Wno-deprecated-declarations)
+    # Disable deprecation warnings
+    target_compile_options(${PROJECT_NAME} PRIVATE -Wno-deprecated-declarations)
 endif()
 
 target_link_libraries(
-  ${PROJECT_NAME} ${SYSLIBS} ${Boost_LIBRARIES} gtest gtest_main gtirb
+    ${PROJECT_NAME}
+    ${SYSLIBS}
+    ${Boost_LIBRARIES}
+    gtest
+    gtest_main
+    gtirb
 )
 
 add_subdirectory(testInputBinary)

@@ -1,11 +1,13 @@
-# Black feels free to violate some rules because they're PEP8 extensions and
-# not PEP8 itself. So we must ignore:
-#   E203: Whitespace before ':': Black does "a[b : c]"; flake8 wants "a[b:c]".
-#   W503: Line break occurred before a binary operator: Black puts operators in front of lines, flake8 wants them after.
-# more detail is available at https://black.readthedocs.io/en/stable/the_black_code_style.html.
-
 [flake8]
-ignore = E203,W503
+ignore =
+    # E203: Whitespace before ':': Black does "a[b : c]"; flake8 wants "a[b:c]".
+    E203,
+    # E704: multiple statements on one line: Black puts "..." on the same line
+    # as "def"; flake8 wants them on a new line.
+    E704,
+    # W503: Line break occurred before a binary operator: Black puts operators
+    # in front of lines, flake8 wants them after.
+    W503,
 
 # Ignore unused variables in tests, which tend to come up when building gtirb.
 per-file-ignores =

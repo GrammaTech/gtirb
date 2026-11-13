@@ -4,10 +4,10 @@
 # executables. The file is removed after both have run.
 
 macro(EXEC_CHECK CMD)
-  execute_process(COMMAND ${CMD} ${ARGN} RESULT_VARIABLE CMD_RESULT)
-  if(CMD_RESULT)
-    message(FATAL_ERROR "Error running ${CMD} ${ARGN}")
-  endif()
+    execute_process(COMMAND ${CMD} ${ARGN} RESULT_VARIABLE CMD_RESULT)
+    if(CMD_RESULT)
+        message(FATAL_ERROR "Error running ${CMD} ${ARGN}")
+    endif()
 endmacro()
 set(GTIRB_FILENAME testfile.gtirb)
 exec_check("${CMD1}" "${GTIRB_FILENAME}")

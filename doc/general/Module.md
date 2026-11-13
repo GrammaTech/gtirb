@@ -1,5 +1,5 @@
 Module
-=======
+======
 
 A **Module** represents a single binary (library or executable).
 

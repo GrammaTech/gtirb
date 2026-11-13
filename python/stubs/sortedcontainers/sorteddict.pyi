@@ -1,4 +1,4 @@
-from typing import MutableMapping, Iterator, Tuple, TypeVar
+from typing import Iterator, MutableMapping, Tuple, TypeVar
 
 K = TypeVar("K")
 V = TypeVar("V")
